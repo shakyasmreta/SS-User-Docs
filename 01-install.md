@@ -80,12 +80,22 @@ export STATE_SENTINEL_ENGINE=$PWD/state-sentinel-engine-linux-x64
 
 Verify checksums against `checksums-engine-SHA256.txt` on the same release.
 
-### 3. Production auth
+### 3. Production auth (ss-auth-cloud)
+
+Host **`ss-auth-cloud`** on your server. Admin UI creates keys for friends.
 
 ```bash
-export STATE_SENTINEL_API_KEY=sk_your_key
-# default mode is remote allowlist
-# export STATE_SENTINEL_AUTH_URL=https://your-license-api.example/v1
+export STATE_SENTINEL_AUTH_MODE=remote
+export STATE_SENTINEL_AUTH_URL=https://YOUR_AUTH_HOST:8787/v1
+export STATE_SENTINEL_API_KEY='ss_live_…'   # from admin UI (shown once)
+```
+
+Local full stack (auth + engine):
+
+```bash
+cd ss-stack-deploy
+./local/run-stack.sh --project /path/to/repo
+# Admin: http://127.0.0.1:8787/admin  (admin / changeme-ss-admin by default)
 ```
 
 ---
